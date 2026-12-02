@@ -1,0 +1,11 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Muenster;Till;;;
+FN:Till Muenster
+ORG:University of Mannheim
+TITLE:Assistant Professor of Accounting and Taxation
+EMAIL;TYPE=INTERNET,WORK,PREF:till.muenster@uni-mannheim.de
+TEL;TYPE=WORK,VOICE:+49 621 181-3279
+ADR;TYPE=WORK:;Room O 236;Schloss\, Ostflügel;Mannheim;;68161;Germany
+URL:https://www.tillmuenster.com
+END:VCARD

@@ -1,0 +1,141 @@
+/* www.tillmuenster.com – shared styles. Colours and type follow Ledger Lab's "journal" design. */
+/* Light only, also when the visitor's system is in dark mode (Till, 2026-12-02). */
+:root {
+  color-scheme: light;
+  --bg: #f4f2ec; --card: #fffefa; --ink: #1b1f1d; --muted: #5f6763; --line: #dbd6ca;
+  --accent: #1d5a4e; --accent-ink: #ffffff; --tint: rgba(29, 90, 78, .07);
+  --r: 7px; --r-sm: 5px;   /* corner radii: cards and photo / buttons and chips */
+}
+/* Dormant dark palette: only used if a dark-mode button ever sets <html data-theme="dark">. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111413; --card: #191d1b; --ink: #e8e6df; --muted: #9ca59f; --line: #313833;
+  --accent: #7dc3ad; --accent-ink: #0e1311; --tint: rgba(125, 195, 173, .09);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; background: var(--card); padding: 6px 10px; z-index: 10; }
+
+/* masthead */
+.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+  padding-bottom: 14px; border-bottom: 3px solid var(--accent); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.mark { width: 30px; height: 30px; color: var(--accent); flex: none; }
+.brand span { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
+nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+.ext::after { content: "↗"; display: inline-block; margin-left: .2em; font-size: .8em; }   /* external link (Ledger Lab) */
+nav .ext::after { color: var(--muted); }
+
+/* text */
+main { padding-top: 36px; }
+h1 { font-size: 2.1rem; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 16px; }
+h2 { font-size: 1.35rem; line-height: 1.25; letter-spacing: -.01em; margin: 48px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.05rem; line-height: 1.35; margin: 0 0 4px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 1.05rem; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+
+/* home: intro with photo */
+.intro { display: grid; grid-template-columns: 1fr 260px; grid-template-areas: "head head" "text photo"; column-gap: 40px; align-items: start; }
+.intro-head { grid-area: head; }
+.intro-text { grid-area: text; }
+.intro figure { grid-area: photo; margin: 6px 0 0; }   /* top lines up with the first line of the intro text */
+.intro img { width: 100%; height: auto; border-radius: var(--r); display: block; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+.chips a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; text-decoration: none; color: var(--ink);
+  border: 1px solid var(--line); background: var(--card); border-radius: var(--r-sm); }
+.chips a:hover { border-color: var(--accent); color: var(--accent); }
+.chips svg { width: 21px; height: 21px; display: block; }
+.chips .word { font-size: .68rem; font-weight: 700; letter-spacing: .02em; }   /* SSRN has no simple symbol: short wordmark */
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 40px; }
+address { font-style: normal; }
+
+/* buttons */
+.button { display: inline-block; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+  padding: 8px 16px; border-radius: var(--r-sm); border: 1px solid var(--accent); }
+.button:hover { text-decoration: none; filter: brightness(1.08); }
+.button.plain { background: var(--card); color: var(--ink); border-color: var(--line); font-weight: 400; }
+.button.plain:hover { border-color: var(--accent); color: var(--accent); filter: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+/* cards (one per "thing": a featured paper, a tool) */
+.card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--r); padding: 22px 26px; }
+.tool { display: grid; grid-template-columns: 44px 1fr; gap: 0 18px; }
+.tool .mark { width: 44px; height: 44px; }
+.tool h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.tiles a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 20px;
+  color: var(--ink); text-decoration: none; }
+.tiles a:hover { border-color: var(--accent); }
+.tiles strong { display: block; color: var(--accent); }
+.tiles span { font-size: .9rem; color: var(--muted); }
+
+/* research list */
+.papers { list-style: none; margin: 0; padding: 0; }
+.paper { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.paper:first-child { padding-top: 4px; }
+.paper h3 a, .card h3 a { color: var(--ink); text-decoration: none; }
+.paper h3 a:hover, .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.meta { font-size: .92rem; color: var(--muted); margin: 0 0 6px; }
+.meta a { color: var(--accent); }
+.sep { padding: 0 .35em; }
+details.abstract summary { cursor: pointer; font-size: .9rem; color: var(--accent); list-style: none; display: inline-block; }
+details.abstract summary::-webkit-details-marker { display: none; }
+details.abstract summary::before { content: "+"; display: inline-block; width: 1em; font-weight: 600; }
+details.abstract[open] summary::before { content: "−"; }
+details.abstract > div { margin-top: 8px; padding-left: 14px; border-left: 2px solid var(--line); font-size: .95rem; }
+.keywords { font-size: .88rem; color: var(--muted); margin: 8px 0 0; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+caption { text-align: left; font-weight: 700; font-size: 1.05rem; padding: 0 0 6px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+thead th { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--ink); }
+td.when { color: var(--muted); width: 38%; }
+.table-group + .table-group { margin-top: 28px; }
+
+/* CV */
+.pdf { width: 100%; height: 80vh; min-height: 520px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); margin-top: 18px; }
+
+/* legal pages */
+.legal h2 { font-size: 1.1rem; margin-top: 32px; }
+.legal p, .legal li { max-width: 72ch; }
+
+/* footer */
+footer { margin-top: 64px; padding-top: 18px; border-top: 3px solid var(--accent); font-size: .88rem; color: var(--muted); text-align: center; }
+footer p { margin: 0 0 4px; }
+footer a { color: var(--muted); }
+footer a:hover { color: var(--accent); }
+
+/* phones */
+@media (max-width: 640px) {
+  .wrap { padding: 20px 16px 36px; }
+  .masthead { gap: 10px; }
+  nav ul { gap: 4px 14px; }
+  nav a { font-size: .9rem; }
+  main { padding-top: 24px; }
+  h1 { font-size: 1.75rem; }
+  .intro { grid-template-columns: 1fr; grid-template-areas: "photo" "head" "text"; row-gap: 0; }
+  .intro figure { max-width: 200px; margin: 0 0 20px; }
+  .card { padding: 18px 18px; }
+  .tool { grid-template-columns: 1fr; }
+  .tool .mark { margin-bottom: 10px; }
+  td.when { width: 42%; }
+  .pdf { display: none; }
+}
+@media print {
+  nav, footer, .chips, .actions { display: none; }
+  body { background: #fff; }
+}

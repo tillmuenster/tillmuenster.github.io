@@ -2,7 +2,7 @@
 /* Light only, also when the visitor's system is in dark mode (Till, 2026-12-02). */
 :root {
   color-scheme: light;
-  --bg: #f4f2ec; --card: #fffefa; --ink: #1b1f1d; --muted: #5f6763; --line: #dbd6ca;
+  --bg: #f4f2ec; --card: #fffefa; --ink: #262b28; --muted: #5f6763; --line: #dbd6ca;
   --accent: #1d5a4e; --accent-ink: #ffffff; --tint: rgba(29, 90, 78, .07);
   --r: 7px; --r-sm: 5px;   /* corner radii: cards and photo / buttons and chips */
 }
@@ -36,6 +36,8 @@ nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 .ext::after { content: "↗"; display: inline-block; margin-left: .2em; font-size: .8em; }   /* external link (Ledger Lab) */
 nav .ext::after { color: var(--muted); }
+nav li.cv { padding-left: 22px; border-left: 1px solid var(--line); }   /* CV set apart: divider, green, bold (Till, 2026-12-03) */
+nav li.cv a { color: var(--accent); font-weight: 700; }
 
 /* text */
 main { padding-top: 36px; }
@@ -125,6 +127,7 @@ footer a:hover { color: var(--accent); }
   .masthead { gap: 10px; }
   nav ul { gap: 4px 14px; }
   nav a { font-size: .9rem; }
+  nav li.cv { padding-left: 14px; }
   main { padding-top: 24px; }
   h1 { font-size: 1.75rem; }
   .intro { grid-template-columns: 1fr; grid-template-areas: "photo" "head" "text"; row-gap: 0; }

@@ -13,25 +13,25 @@
   --accent: #7dc3ad; --accent-ink: #0e1311; --tint: rgba(125, 195, 173, .09);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }   /* jump targets stop below the fixed masthead */
 body { margin: 0; background: var(--bg); color: var(--ink);
   font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.wrap { max-width: 880px; margin: 0 auto; padding: 32px 16px 48px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 48px; }
 a { color: var(--accent); text-underline-offset: 2px; }
 a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 12px; top: 12px; background: var(--card); padding: 6px 10px; z-index: 10; }
 
-/* masthead */
-.masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
+/* masthead: stays at the top while scrolling (its 12px top padding belongs to the 32px above it) */
+.masthead { position: sticky; top: 0; z-index: 5; background: var(--bg); padding-top: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px;
   padding-bottom: 14px; border-bottom: 3px solid var(--accent); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .brand:hover { text-decoration: none; }
 .mark { width: 30px; height: 30px; color: var(--accent); flex: none; }
 .brand span { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
 nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
-nav a { color: var(--muted); text-decoration: none; font-size: .95rem; padding: 4px 0; border-bottom: 2px solid transparent; }
+nav a { display: inline-block; color: var(--muted); text-decoration: none; font-size: .95rem; padding: 1px 0; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--ink); }
 nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 .ext::after { content: "↗"; display: inline-block; margin-left: .2em; font-size: .8em; }   /* external link (Ledger Lab) */
@@ -70,9 +70,12 @@ address { font-style: normal; }
 .button:hover { text-decoration: none; filter: brightness(1.08); }
 .button.plain { background: var(--card); color: var(--ink); border-color: var(--line); font-weight: 400; padding: 8px 14px; }
 .button.plain:hover { border-color: var(--accent); color: var(--accent); filter: none; }
-.button, .chips a { transition: transform .14s ease-out; }   /* buttons compress slightly while pressed, as in Ledger Lab */
-.button:active, .chips a:active { transform: scale(.97, .94); }
-@media (prefers-reduced-motion: reduce) { .button:active, .chips a:active { transform: none; } }
+/* everything that works like a button compresses slightly while pressed, as in Ledger Lab; large tiles less, short menu words a little more */
+.button, .chips a, .tiles a, .brand, nav a { transition: transform .14s ease-out; }
+.button:active, .chips a:active, .brand:active { transform: scale(.97, .94); }
+.tiles a:active { transform: scale(.98, .96); }
+nav a:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { .button:active, .chips a:active, .tiles a:active, .brand:active, nav a:active { transform: none; } }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 /* cards (one per "thing": a featured paper, a tool) */
@@ -125,8 +128,9 @@ footer a { color: var(--accent); }
 
 /* phones */
 @media (max-width: 640px) {
-  .wrap { padding: 20px 16px 36px; }
-  .masthead { gap: 10px; }
+  html { scroll-padding-top: 108px; }
+  .wrap { padding: 10px 16px 36px; }
+  .masthead { gap: 10px; padding-top: 10px; padding-bottom: 10px; }
   nav ul { gap: 4px 14px; }
   nav a { font-size: .9rem; }
   nav li.cv { padding-left: 14px; }
@@ -140,7 +144,14 @@ footer a { color: var(--accent); }
   td.when { width: 42%; }
   .pdf { display: none; }
 }
+@media (max-width: 374px) {   /* narrow phones: the menu stays on one line, so the fixed masthead stays low */
+  nav ul { gap: 4px 11px; }
+  nav a { font-size: .84rem; }
+  nav li.cv { padding-left: 11px; }
+}
+@media (max-width: 345px) { nav ul { gap: 4px 8px; } nav a { font-size: .76rem; } nav li.cv { padding-left: 8px; } }
 @media print {
   nav, footer, .chips, .actions { display: none; }
+  .masthead { position: static; }
   body { background: #fff; }
 }

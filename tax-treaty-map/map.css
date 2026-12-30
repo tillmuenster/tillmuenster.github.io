@@ -4,7 +4,8 @@
 :root[data-theme="dark"] .brand .mark path { fill: var(--accent-ink); }
 .wrap { max-width: 1240px; }   /* wider than the other pages: the map needs the room next to the rates */
 .title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; margin-bottom: 18px; }
-.title h1 { margin: 0; }
+.title h1 { display: flex; align-items: center; gap: 12px; margin: 0; }
+.title .mark { width: 36px; height: 36px; }
 
 /* language switch: Ledger Lab's segmented control with the gliding pill */
 .title-tools { display: flex; align-items: center; gap: 4px; }
@@ -66,11 +67,15 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 #side td.first, #side th.first { padding-left: 18px; }   /* sets the second country apart */
 #side td.low { font-weight: 700; }
 
-.data ul { margin: 0; padding-left: 20px; font-size: 1rem; }
+.data { margin-top: 28px; }
+.data ul { margin: 0; padding-left: 20px; }
 .data li { margin-bottom: 6px; }
 
 @media (max-width: 960px) { .main { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
+  .title { column-gap: 8px; }   /* logo, name, and buttons stay on one line */
+  .title h1 { gap: 8px; font-size: 1.5rem; }
+  .title .mark { width: 28px; height: 28px; }
   .controls select { flex: 1 1 100%; }
   #side { padding: 16px 14px; }
   #side table { font-size: .9rem; }

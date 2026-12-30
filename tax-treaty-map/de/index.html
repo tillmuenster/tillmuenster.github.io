@@ -12,8 +12,8 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v=63f1b42d">
-<link rel="stylesheet" href="../map.css?v=65838098">
+<link rel="stylesheet" href="/assets/site.css?v=547b4fe3">
+<link rel="stylesheet" href="../map.css?v=8ab616f1">
 <script>/* before the first paint, so a saved dark mode does not flash light */
 try { if (localStorage.getItem("tax-treaty-map-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) { /* storage unavailable */ }</script>
 </head>
@@ -32,7 +32,7 @@ try { if (localStorage.getItem("tax-treaty-map-theme") === "dark") document.docu
   </header>
 
   <main id="main">
-    <div class="title"><h1 lang="en">Tax Treaty Map</h1><div class="title-tools"><nav class="seg" id="langs" aria-label="Sprache"><span class="pill"></span><span aria-current="page" data-t="DE">DE</span><a id="lang" href="../" lang="en-US" hreflang="en" aria-label="English" data-t="EN">EN</a></nav><button id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button></div></div>
+    <div class="title"><h1 lang="en"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="15" cy="15" r="11.5" stroke-width="3"/><path d="M15 3.5c-7 6.5-7 16.5 0 23M15 3.5c7 6.5 7 16.5 0 23M4 15h22" stroke-width="1.5" opacity=".55"/></svg>Tax Treaty Map</h1><div class="title-tools"><nav class="seg" id="langs" aria-label="Sprache"><span class="pill"></span><span aria-current="page" data-t="DE">DE</span><a id="lang" href="../" lang="en-US" hreflang="en" aria-label="English" data-t="EN">EN</a></nav><button id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button></div></div>
 
     <div class="controls">
       <select id="selA" aria-label="Erstes Land"></select>
@@ -55,16 +55,16 @@ try { if (localStorage.getItem("tax-treaty-map-theme") === "dark") document.docu
       <section class="card" id="side" aria-live="polite"></section>
     </div>
 
-    <section class="data">
-      <h2>Zu den Daten</h2>
-      <ul>
+    <details class="abstract data">
+      <summary>Zu den Daten</summary>
+      <div><ul>
         <li>Steuersätze: <a href="https://www.oecd.org/en/data/datasets/corporate-tax-statistics-database.html">OECD Corporate Tax Statistics</a>, „Standard withholding tax rates“ und „Treaty based withholding tax rates“, abgerufen am 27.&nbsp;Dezember 2026. Die Karte zeigt immer das neueste verfügbare Jahr.</li>
         <li>Die Sätze sind so wiedergegeben, wie die OECD sie veröffentlicht. Bei DBA-Sätzen können Nachkommastellen fehlen.</li>
         <li>Nicht enthalten: nationale Sonderregeln, Zuschläge, EU-Richtlinien und die Voraussetzungen eines DBA-Satzes (z.&nbsp;B. Mindestbeteiligung oder Haltedauer).</li>
         <li>Karte: <a href="https://www.naturalearthdata.com">Natural Earth</a>. Grenzen und Bezeichnungen sind keine Stellungnahme zum Status eines Gebiets.</li>
         <li>Nur zu Lehr- und Informationszwecken, keine Steuerberatung. Ohne Gewähr für Richtigkeit und Vollständigkeit; maßgeblich sind Gesetz und Abkommenstext. Das Tool steht in keiner Verbindung zur OECD und wird von ihr nicht unterstützt.</li>
-      </ul>
-    </section>
+      </ul></div>
+    </details>
   </main>
 
   <footer data-nosnippet lang="en-US">

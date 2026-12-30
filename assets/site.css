@@ -6,10 +6,10 @@
   --accent: #1d5a4e; --accent-ink: #ffffff; --tint: rgba(29, 90, 78, .07);
   --r: 7px; --r-sm: 5px;   /* corner radii: cards and photo / buttons and chips */
 }
-/* Dormant dark palette: only used if a dark-mode button ever sets <html data-theme="dark">. */
+/* Dark palette, same as in Ledger Lab: only used where a button sets <html data-theme="dark"> (Tax Treaty Map). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111413; --card: #191d1b; --ink: #e8e6df; --muted: #9ca59f; --line: #313833;
+  --bg: #1b1f1d; --card: #232825; --ink: #eceae4; --muted: #a9b2ac; --line: #3b423d;
   --accent: #7dc3ad; --accent-ink: #0e1311; --tint: rgba(125, 195, 173, .09);
 }
 * { box-sizing: border-box; }
@@ -33,7 +33,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
 nav a { display: inline-block; color: var(--muted); text-decoration: none; font-size: .95rem; padding: 1px 0; border-bottom: 2px solid transparent; }
 nav a:hover { color: var(--ink); }
-nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+nav a[aria-current] { color: var(--ink); border-bottom-color: var(--accent); }
 .ext::after { content: "↗"; display: inline-block; margin-left: .2em; font-size: .8em; }   /* external link (Ledger Lab) */
 nav .ext::after { color: var(--muted); }
 nav li.cv { padding-left: 22px; border-left: 1px solid var(--line); }   /* CV set apart: divider, green, bold (Till, 2026-12-03) */
@@ -83,6 +83,12 @@ nav a:active { transform: scale(.94); }
 .tool { display: grid; grid-template-columns: 44px 1fr; gap: 0 18px; }
 .tool .mark { width: 44px; height: 44px; }
 .tool h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.tools { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }   /* Resources: side by side, buttons on one line */
+.tools .card { display: flex; flex-direction: column; }
+.tools h3 { display: flex; align-items: center; gap: 12px; font-size: 1.25rem; margin-bottom: 12px; }
+.tools .mark { width: 36px; height: 36px; }
+.tools .actions { margin-top: auto; padding-top: 4px; }
+@media (max-width: 760px) { .tools { grid-template-columns: 1fr; } }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 .tiles a { display: block; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 20px;
   color: var(--ink); text-decoration: none; }

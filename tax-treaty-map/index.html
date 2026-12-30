@@ -12,8 +12,8 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="/assets/site.css?v=63f1b42d">
+<link rel="stylesheet" href="map.css?v=65838098">
 <script>/* before the first paint, so a saved dark mode does not flash light */
 try { if (localStorage.getItem("tax-treaty-map-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) { /* storage unavailable */ }</script>
 </head>
@@ -32,7 +32,7 @@ try { if (localStorage.getItem("tax-treaty-map-theme") === "dark") document.docu
   </header>
 
   <main id="main">
-    <div class="title"><h1 lang="en">Tax Treaty Map</h1><div class="tools"><nav class="seg" id="langs" aria-label="Language"><span class="pill"></span><a id="lang" href="de/" lang="de" hreflang="de" aria-label="Deutsch" data-t="DE">DE</a><span aria-current="page" data-t="EN">EN</span></nav><button id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button></div></div>
+    <div class="title"><h1 lang="en">Tax Treaty Map</h1><div class="title-tools"><nav class="seg" id="langs" aria-label="Language"><span class="pill"></span><a id="lang" href="de/" lang="de" hreflang="de" aria-label="Deutsch" data-t="DE">DE</a><span aria-current="page" data-t="EN">EN</span></nav><button id="theme" type="button"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></button></div></div>
 
     <div class="controls">
       <select id="selA" aria-label="First country"></select>
@@ -76,7 +76,7 @@ try { if (localStorage.getItem("tax-treaty-map-theme") === "dark") document.docu
   </footer>
   <script>var y = new Date().getFullYear(); if (y > 2026) document.getElementById("copy-year").textContent = "2026–" + y;</script>
 </div>
-<script src="data.js"></script>
-<script src="map.js"></script>
+<script src="data.js?v=7f58c919"></script>
+<script src="map.js?v=0fcb0fc1"></script>
 </body>
 </html>
